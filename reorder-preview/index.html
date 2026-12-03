@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f5847">
+  <meta name="description" content="Use a shelf count and a supplier reply to decide what to buy for tomorrow morning.">
+  <title>SahiAaya | Kirana purchasing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="shell header-inner">
+      <div class="wordmark">SahiAaya</div>
+      <span class="preview-label">Interactive preview</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-intro">
+      <h1>Decide what to order.</h1>
+      <p>Use your shelf count and the latest supplier reply to plan a backup order before the cutoff.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="inputs">
+        <section class="panel supplier-panel" aria-labelledby="supplier-heading">
+          <div class="section-heading">
+            <h2 id="supplier-heading">Supplier reply</h2>
+            <div class="sample-picker">
+              <label for="scenario-select">Try a sample</label>
+              <select id="scenario-select">
+                <option value="vague">Delivery unconfirmed</option>
+                <option value="ten">10 arrive by opening</option>
+                <option value="seven">7 arrive by opening</option>
+                <option value="six">6 arrive by opening</option>
+                <option value="all">All 20 arrive</option>
+                <option value="late">Delivery is late</option>
+              </select>
+            </div>
+          </div>
+          <label class="message-label" for="reply">Message from the supplier</label>
+          <textarea id="reply" rows="2" spellcheck="false">10 packets are packed. I’ll check with the driver.</textarea>
+          <div class="message-review">
+            <div id="evidence" role="status" aria-live="polite"></div>
+            <button id="apply-reply" type="button" class="secondary-button">Check reply</button>
+          </div>
+        </section>
+
+        <form id="planner-form" class="panel planner-panel" aria-labelledby="planner-heading">
+          <div class="section-heading"><h2 id="planner-heading">Stock and backup quote</h2></div>
+          <div class="number-grid">
+            <div class="field"><label for="count">On shelf</label><div class="input-unit"><input id="count" type="number" min="0" max="10000" step="1" value="8" required><span>packs</span></div></div>
+            <div class="field"><label for="target">Needed by opening</label><div class="input-unit"><input id="target" type="number" min="0" max="10000" step="1" value="28" required><span>packs</span></div></div>
+            <div class="field"><label for="pending">Already ordered</label><div class="input-unit"><input id="pending" type="number" min="0" max="10000" step="1" value="20" required><span>packs</span></div></div>
+            <div class="field"><label for="budget">Backup budget</label><div class="input-unit prefix"><span>₹</span><input id="budget" type="number" min="0" max="100000" step="0.01" value="600" required></div></div>
+            <div class="field"><label for="price">Price per pack</label><div class="input-unit prefix"><span>₹</span><input id="price" type="number" min="0" max="100000" step="0.01" value="44" required></div></div>
+            <div class="field"><label for="minimum">Minimum order</label><div class="input-unit"><input id="minimum" type="number" min="0" max="10000" step="1" value="10" required><span>packs</span></div></div>
+          </div>
+
+          <div class="timing-grid">
+            <fieldset><legend>Today</legend><div class="time-fields">
+              <div class="field"><label for="order-time">Time now</label><input id="order-time" type="time" value="19:15" required></div>
+              <div class="field"><label for="cutoff-time">Order cutoff</label><input id="cutoff-time" type="time" value="20:00" required></div>
+            </div></fieldset>
+            <fieldset><legend>Tomorrow</legend><div class="time-fields">
+              <div class="field"><label for="delivery-time">Backup delivery</label><input id="delivery-time" type="time" value="08:00" required></div>
+              <div class="field"><label for="opening-time">Shop opens</label><input id="opening-time" type="time" value="09:00" required></div>
+            </div></fieldset>
+          </div>
+        </form>
+      </div>
+
+      <section class="panel receipt-panel" aria-labelledby="decision-heading">
+        <div class="section-heading receipt-heading">
+          <h2 id="decision-heading">Purchase decision</h2>
+          <span class="store-item">1 kg sugar</span>
+        </div>
+        <div id="result"></div>
+      </section>
+    </div>
+    <p class="scope-note">This preview uses sample messages and interprets replies locally in your browser.</p>
+  </main>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
